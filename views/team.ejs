@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | NexaStack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #ffffff; --subtle: #f8fafc; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #4f46e5; --accent-soft: #eef2ff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .links { display: flex; gap: 28px; }
+    .links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .links a:hover, .links a.active { color: var(--text); }
+    .btn { display: inline-flex; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 500; }
+    .page-head { padding: 72px 0 48px; background: var(--subtle); border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 600px; }
+    .section { padding: 72px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 28px; display: flex; gap: 20px; align-items: flex-start; transition: 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(15,23,42,0.08); }
+    .avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #818cf8); color: #fff; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .role { color: var(--accent); font-size: 0.86rem; font-weight: 500; margin-bottom: 8px; }
+    .bio { color: var(--muted); font-size: 0.93rem; }
+    footer { background: var(--subtle); border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 0.88rem; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 768px) { .links { display: none; } .card { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo"><span class="dot"></span>NexaStack</a>
+      <nav class="links">
+        <a href="/">Home</a>
+        <a href="/courses">Courses</a>
+        <a href="/about">About</a>
+        <a href="/team" class="active">Team</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <a href="/courses" class="btn">Explore Tracks</a>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="badge">Leadership & Mentors</span>
+      <h1>Meet the engineers behind NexaStack</h1>
+      <p class="lead">Practitioners who design, review, and scale production software every day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <div class="avatar">AM</div>
+        <div>
+          <h3>Aarav Mehta</h3>
+          <div class="role">Founder & Lead Architect</div>
+          <p class="bio">10+ years building distributed web platforms, Node.js microservices, and mentoring engineering teams.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="avatar">PN</div>
+        <div>
+          <h3>Priya Nair</h3>
+          <div class="role">Head of Backend Engineering</div>
+          <p class="bio">Former staff engineer specializing in enterprise Java, Spring Boot, PostgreSQL, and high-throughput APIs.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="avatar">RK</div>
+        <div>
+          <h3>Rohan Kulkarni</h3>
+          <div class="role">Curriculum Director</div>
+          <p class="bio">Algorithmic problem-solving mentor focused on data structures, system design, and clean architecture.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="avatar">SV</div>
+        <div>
+          <h3>Sneha Verma</h3>
+          <div class="role">Cloud & DevOps Lead</div>
+          <p class="bio">AWS solutions architect designing automated CI/CD pipelines, Docker workflows, and resilient infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <p>&copy; <%= new Date().getFullYear() %> NexaStack. All rights reserved.</p>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/courses">Courses</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

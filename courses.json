@@ -1,0 +1,52 @@
+[
+  {
+    "courseid": 1,
+    "name": "Web Development Fundamentals",
+    "price": 49.99,
+    "description": "Learn to build and style responsive web pages from scratch using HTML, CSS and JavaScript.",
+    "duration": "6 weeks",
+    "level": "Beginner",
+    "instructor": "Aarav Mehta",
+    "category": "Web Development"
+  },
+  {
+    "courseid": 2,
+    "name": "Node.js and Express Backend",
+    "price": 79.99,
+    "description": "Build REST APIs and server-rendered apps with Node.js, Express and EJS templates.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "instructor": "Riya Shah",
+    "category": "Backend Development"
+  },
+  {
+    "courseid": 3,
+    "name": "Data Structures and Algorithms",
+    "price": 89.99,
+    "description": "Master arrays, trees, graphs and dynamic programming through guided problem solving.",
+    "duration": "12 weeks",
+    "level": "Intermediate",
+    "instructor": "Kabir Nair",
+    "category": "Computer Science"
+  },
+  {
+    "courseid": 4,
+    "name": "Database Design with SQL",
+    "price": 59.99,
+    "description": "Design relational schemas and write queries, joins and indexes for real-world applications.",
+    "duration": "5 weeks",
+    "level": "Beginner",
+    "instructor": "Meera Patel",
+    "category": "Databases"
+  },
+  {
+    "courseid": 5,
+    "name": "Full-Stack Project Bootcamp",
+    "price": 129.99,
+    "description": "Plan, build and deploy a complete full-stack application from idea to launch.",
+    "duration": "10 weeks",
+    "level": "Advanced",
+    "instructor": "Dev Joshi",
+    "category": "Full-Stack Development"
+  }
+]

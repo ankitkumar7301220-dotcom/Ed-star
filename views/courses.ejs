@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | NexaStack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #ffffff; --subtle: #f8fafc; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #4f46e5; --accent-hover: #4338ca; --accent-soft: #eef2ff; --success: #16a34a; --success-soft: #dcfce7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .links { display: flex; gap: 28px; }
+    .links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .links a:hover, .links a.active { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 500; transition: 0.15s; border: none; cursor: pointer; font-family: inherit; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--subtle); }
+    .btn-enrolled { background: var(--success-soft); color: var(--success); cursor: default; }
+    .btn-enrolled:hover { background: var(--success-soft); }
+    .page-head { padding: 72px 0 48px; background: var(--subtle); border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 600px; }
+    .filters { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: 0.15s; font-family: inherit; }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .section { padding: 72px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 28px; background: #fff; display: flex; flex-direction: column; transition: 0.2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px rgba(15,23,42,0.08); }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .pill { background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+    .muted-sm { font-size: 0.85rem; color: var(--muted); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; flex-grow: 1; margin-bottom: 22px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
+    .price { font-weight: 700; font-size: 1.08rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 28px; box-shadow: 0 20px 40px -12px rgba(15,23,42,0.2); }
+    .modal h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .modal-summary { background: var(--subtle); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    footer { background: var(--subtle); border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 0.88rem; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 768px) { .links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo"><span class="dot"></span>NexaStack</a>
+      <nav class="links">
+        <a href="/">Home</a>
+        <a href="/courses" class="active">Courses</a>
+        <a href="/about">About</a>
+        <a href="/team">Team</a>
+        <a href="/privacypolicy">Privacy</a>
+      </nav>
+      <a href="/courses" class="btn">Explore Tracks</a>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="badge">Curriculum</span>
+      <h1>All Engineering Courses</h1>
+      <p class="lead">Filter by specialization and start building portfolio-ready software.</p>
+      <div class="filters">
+        <button class="filter-btn active" data-cat="All">All</button>
+        <button class="filter-btn" data-cat="Web">Web</button>
+        <button class="filter-btn" data-cat="Backend">Backend</button>
+        <button class="filter-btn" data-cat="Core CS">Core CS</button>
+        <button class="filter-btn" data-cat="Cloud">Cloud</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <article class="card course-item" data-cat="Web">
+        <div class="meta"><span class="pill">Web</span><span class="muted-sm">Intermediate &bull; 12 Weeks</span></div>
+        <h3>Full-Stack Web Engineering</h3>
+        <p>Build scalable web apps using Node.js, Express, PostgreSQL, and modern frontend architecture.</p>
+        <div class="card-foot">
+          <div><span class="price">$149</span><span class="muted-sm"> &bull; Aarav Mehta</span></div>
+          <button type="button" class="btn enroll-btn" data-course="Full-Stack Web Engineering" data-price="$149">Enroll Now</button>
+        </div>
+      </article>
+      <article class="card course-item" data-cat="Backend">
+        <div class="meta"><span class="pill">Backend</span><span class="muted-sm">Advanced &bull; 14 Weeks</span></div>
+        <h3>Enterprise Java & Spring Boot</h3>
+        <p>Master REST APIs, microservices, Hibernate/JPA, and cloud-ready deployment pipelines.</p>
+        <div class="card-foot">
+          <div><span class="price">$179</span><span class="muted-sm"> &bull; Priya Nair</span></div>
+          <button type="button" class="btn enroll-btn" data-course="Enterprise Java & Spring Boot" data-price="$179">Enroll Now</button>
+        </div>
+      </article>
+      <article class="card course-item" data-cat="Core CS">
+        <div class="meta"><span class="pill">Core CS</span><span class="muted-sm">Intermediate &bull; 10 Weeks</span></div>
+        <h3>Algorithms & System Design</h3>
+        <p>Solve real interview problems across trees, dynamic programming, graphs, and distributed systems.</p>
+        <div class="card-foot">
+          <div><span class="price">$129</span><span class="muted-sm"> &bull; Rohan Kulkarni</span></div>
+          <button type="button" class="btn enroll-btn" data-course="Algorithms & System Design" data-price="$129">Enroll Now</button>
+        </div>
+      </article>
+      <article class="card course-item" data-cat="Cloud">
+        <div class="meta"><span class="pill">Cloud</span><span class="muted-sm">Beginner &bull; 8 Weeks</span></div>
+        <h3>AWS Cloud & DevOps Workflows</h3>
+        <p>Deploy containerized applications with Docker, CI/CD automation, and core AWS infrastructure.</p>
+        <div class="card-foot">
+          <div><span class="price">$139</span><span class="muted-sm"> &bull; Sneha Verma</span></div>
+          <button type="button" class="btn enroll-btn" data-course="AWS Cloud & DevOps Workflows" data-price="$139">Enroll Now</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="enrollModal">
+    <div class="modal">
+      <h2>Confirm Enrollment</h2>
+      <p>You are about to enroll in the following track:</p>
+      <div class="modal-summary">
+        <strong id="modalCourseName"></strong>
+        <span class="price" id="modalCoursePrice"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelEnroll">Cancel</button>
+        <button type="button" class="btn" id="confirmEnroll">Confirm Enrollment</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container foot-inner">
+      <p>&copy; <%= new Date().getFullYear() %> NexaStack. All rights reserved.</p>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/team">Team</a>
+        <a href="/privacypolicy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.course-item');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        items.forEach(item => {
+          item.style.display = (cat === 'All' || item.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const modal = document.getElementById('enrollModal');
+    const modalCourseName = document.getElementById('modalCourseName');
+    const modalCoursePrice = document.getElementById('modalCoursePrice');
+    const cancelEnroll = document.getElementById('cancelEnroll');
+    const confirmEnroll = document.getElementById('confirmEnroll');
+    let activeButton = null;
+
+    document.querySelectorAll('.enroll-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('btn-enrolled')) return;
+        activeButton = btn;
+        modalCourseName.textContent = btn.dataset.course;
+        modalCoursePrice.textContent = btn.dataset.price;
+        modal.classList.add('open');
+      });
+    });
+
+    cancelEnroll.addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    confirmEnroll.addEventListener('click', () => {
+      if (activeButton) {
+        activeButton.textContent = 'Enrolled ✓';
+        activeButton.classList.add('btn-enrolled');
+      }
+      modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

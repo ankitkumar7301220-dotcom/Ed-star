@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | NexaStack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #ffffff; --subtle: #f8fafc; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #4f46e5; --accent-soft: #eef2ff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .links { display: flex; gap: 28px; }
+    .links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .links a:hover, .links a.active { color: var(--text); }
+    .btn { display: inline-flex; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 500; }
+    .page-head { padding: 72px 0 48px; background: var(--subtle); border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.05rem; }
+    .section { padding: 56px 0 72px; }
+    .legal { max-width: 760px; }
+    .block { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .block:last-child { border-bottom: none; }
+    .block h2 { font-size: 1.22rem; margin-bottom: 10px; }
+    .block p { color: var(--muted); font-size: 0.96rem; }
+    footer { background: var(--subtle); border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 0.88rem; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 768px) { .links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo"><span class="dot"></span>NexaStack</a>
+      <nav class="links">
+        <a href="/">Home</a>
+        <a href="/courses">Courses</a>
+        <a href="/about">About</a>
+        <a href="/team">Team</a>
+        <a href="/privacy" class="active">Privacy</a>
+      </nav>
+      <a href="/courses" class="btn">Explore Tracks</a>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="badge">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">Last updated: December 2026. Transparent practices for how we handle your data.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal">
+      <div class="block">
+        <h2>1. Information We Collect</h2>
+        <p>We collect account details you provide directly, such as your name, email address, and course enrollment progress, along with basic technical logs required to keep the platform secure.</p>
+      </div>
+      <div class="block">
+        <h2>2. How We Use Your Data</h2>
+        <p>Your data is used strictly to deliver coursework, track project completion, issue certificates, and send essential platform updates. We never sell personal data to third-party brokers.</p>
+      </div>
+      <div class="block">
+        <h2>3. Data Security & Retention</h2>
+        <p>All credentials and session tokens are encrypted in transit and at rest. You may request export or permanent deletion of your account data at any time.</p>
+      </div>
+      <div class="block">
+        <h2>4. Cookies & Analytics</h2>
+        <p>We use minimal session cookies to maintain authentication and remember interface preferences. Optional analytics can be disabled in your browser settings.</p>
+      </div>
+      <div class="block">
+        <h2>5. Contact Us</h2>
+        <p>For privacy inquiries or data deletion requests, contact our compliance team at privacy@nexastack.dev.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <p>&copy; <%= new Date().getFullYear() %> NexaStack. All rights reserved.</p>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/team">Team</a>
+        <a href="/courses">Courses</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
