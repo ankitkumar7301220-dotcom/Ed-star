@@ -18,7 +18,9 @@
     .links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
     .links a:hover, .links a.active { color: var(--text); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 8px; font-weight: 500; font-size: 0.92rem; text-decoration: none; transition: 0.15s; }
+    .user-greeting { font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
+    .user-greeting strong { color: var(--text); font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 8px; font-weight: 500; font-size: 0.92rem; text-decoration: none; transition: 0.15s; cursor: pointer; font-family: inherit; }
     .btn-sm { padding: 8px 16px; font-size: 0.86rem; }
     .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -51,7 +53,7 @@
     .foot-links { display: flex; gap: 20px; }
     .foot-links a { color: var(--muted); text-decoration: none; }
     .foot-links a:hover { color: var(--text); }
-    @media (max-width: 768px) { .links { display: none; } }
+    @media (max-width: 768px) { .links { display: none; } .user-greeting { font-size: 0.82rem; } }
   </style>
 </head>
 <body>
@@ -66,8 +68,15 @@
         <a href="/privacy">Privacy</a>
       </nav>
       <div class="nav-actions">
-        <a href="/login" class="btn btn-outline btn-sm">Log in</a>
-        <a href="/signup" class="btn btn-primary btn-sm">Sign up</a>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <span class="user-greeting">Welcome, <strong><%= user.name %></strong></span>
+          <form action="/logout" method="POST" style="display: inline;">
+            <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="btn btn-outline btn-sm">Log in</a>
+          <a href="/signup" class="btn btn-primary btn-sm">Sign up</a>
+        <% } %>
       </div>
     </div>
   </header>

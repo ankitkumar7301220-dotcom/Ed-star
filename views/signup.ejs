@@ -70,20 +70,21 @@
         <p>Start building production-ready software today.</p>
       </div>
 
+      <% const safeForm = (typeof formData !== 'undefined' && formData) ? formData : {}; %>
       <form action="/signup" method="POST" id="signupForm">
         <div class="form-group">
           <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" placeholder="Aarav Mehta" required>
+          <input type="text" id="name" name="name" placeholder="Aarav Mehta" value="<%= safeForm.name || '' %>" required>
         </div>
 
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <input type="email" id="email" name="email" placeholder="you@example.com" value="<%= safeForm.email || '' %>" required>
         </div>
 
         <div class="form-group">
           <label for="contact">Contact Number</label>
-          <input type="tel" id="contact" name="contact" placeholder="9876543210" required>
+          <input type="tel" id="contact" name="contact" placeholder="9876543210" value="<%= safeForm.contact || '' %>" required>
         </div>
 
         <div class="form-group">
@@ -96,7 +97,8 @@
           <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" minlength="8" required>
         </div>
 
-        <p class="error-msg" id="errorMsg">Passwords do not match.</p>
+        <% const hasServerError = typeof error !== 'undefined' && error; %>
+        <p class="error-msg" id="errorMsg" style="<%= hasServerError ? 'display: block;' : '' %>"><%= hasServerError ? error : 'Passwords do not match.' %></p>
 
         <div class="checkbox-row">
           <input type="checkbox" id="terms" name="terms" required>
@@ -135,6 +137,7 @@
     form.addEventListener('submit', (e) => {
       if (password.value !== confirmPassword.value) {
         e.preventDefault();
+        errorMsg.textContent = 'Passwords do not match.';
         errorMsg.style.display = 'block';
         confirmPassword.focus();
       } else {

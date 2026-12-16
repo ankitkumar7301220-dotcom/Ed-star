@@ -1,38 +1,35 @@
-const mongoose = require("mongoose")
-const courseschema = mongoose.Schema({
+const mongoose = require('mongoose');
+
+const courseschema = new mongoose.Schema({
     name: {
-        type : String,
-        required: true
-    
+        type: String,
+        required: true,
+        trim: true
     },
-
     duration: {
-        type : Number,
+        type: Number,
         required: true
     },
-
     price: {
-        type : Number,
+        type: Number,
         required: true
     },
-
     description: {
-        type : String,
+        type: String,
         required: true
     },
-
     level: {
-        type : String,
-        reuired: true
+        type: String,
+        required: true
     },
     instructor: {
-        type : String,
-        required : true
+        type: String,
+        required: true
     },
     category: {
-        type : String,
+        type: String,
         required: true
     }
-
-    
 });
+
+module.exports = mongoose.model('Course', courseschema);

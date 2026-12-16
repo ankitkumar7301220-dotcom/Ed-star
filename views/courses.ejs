@@ -6,7 +6,7 @@
   <title>Courses | NexaStack</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #ffffff; --subtle: #f8fafc; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #4f46e5; --accent-hover: #4338ca; --accent-soft: #eef2ff; --success: #16a34a; --success-soft: #dcfce7; }
+    :root { --bg: #ffffff; --subtle: #f8fafc; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #4f46e5; --accent-hover: #4338ca; --accent-soft: #eef2ff; --success: #16a34a; --success-soft: #dcfce7; --danger: #dc2626; --danger-soft: #fee2e2; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -17,12 +17,22 @@
     .links { display: flex; gap: 28px; }
     .links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
     .links a:hover, .links a.active { color: var(--text); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 500; transition: 0.15s; border: none; cursor: pointer; font-family: inherit; }
-    .btn:hover { background: var(--accent-hover); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .user-greeting { font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
+    .user-greeting strong { color: var(--text); font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 500; transition: 0.15s; border: 1px solid var(--accent); cursor: pointer; font-family: inherit; }
+    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+    .btn-sm { padding: 8px 16px; font-size: 0.86rem; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: var(--subtle); }
-    .btn-enrolled { background: var(--success-soft); color: var(--success); cursor: default; }
-    .btn-enrolled:hover { background: var(--success-soft); }
+    .btn-outline:hover { background: var(--subtle); border-color: var(--border); }
+    .btn-enrolled { background: var(--success-soft); color: var(--success); border-color: var(--success-soft); cursor: default; }
+    .btn-enrolled:hover { background: var(--success-soft); border-color: var(--success-soft); }
+    .btn-enrolled:disabled { opacity: 1; cursor: default; }
+    .alert { padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 24px; border: 1px solid transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .alert-success { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
+    .alert-error { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .modal-feedback { padding: 10px 14px; border-radius: 8px; font-size: 0.86rem; margin-bottom: 18px; background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
     .page-head { padding: 72px 0 48px; background: var(--subtle); border-bottom: 1px solid var(--border); }
     .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
     h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
@@ -52,7 +62,7 @@
     .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .foot-links { display: flex; gap: 20px; }
     .foot-links a { color: var(--muted); text-decoration: none; }
-    @media (max-width: 768px) { .links { display: none; } }
+    @media (max-width: 768px) { .links { display: none; } .user-greeting { font-size: 0.82rem; } }
   </style>
 </head>
 <body>
@@ -66,7 +76,17 @@
         <a href="/team">Team</a>
         <a href="/privacypolicy">Privacy</a>
       </nav>
-      <a href="/courses" class="btn">Explore Tracks</a>
+      <div class="nav-actions">
+        <% if (typeof user !== 'undefined' && user) { %>
+          <span class="user-greeting">Welcome, <strong><%= user.name %></strong></span>
+          <form action="/logout" method="POST" style="display: inline;">
+            <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="btn btn-outline btn-sm">Log in</a>
+          <a href="/signup" class="btn btn-sm">Sign up</a>
+        <% } %>
+      </div>
     </div>
   </header>
 
@@ -86,6 +106,10 @@
   </section>
 
   <section class="section">
+    <div class="container">
+      <div id="enrollFeedback" class="alert" role="status" aria-live="polite" style="display: none;"></div>
+    </div>
+    <% const enrolledList = Array.isArray(enrolledCourses) ? enrolledCourses : []; %>
     <div class="container grid-2">
       <article class="card course-item" data-cat="Web">
         <div class="meta"><span class="pill">Web</span><span class="muted-sm">Intermediate &bull; 12 Weeks</span></div>
@@ -93,7 +117,8 @@
         <p>Build scalable web apps using Node.js, Express, PostgreSQL, and modern frontend architecture.</p>
         <div class="card-foot">
           <div><span class="price">$149</span><span class="muted-sm"> &bull; Aarav Mehta</span></div>
-          <button type="button" class="btn enroll-btn" data-course="Full-Stack Web Engineering" data-price="$149">Enroll Now</button>
+          <% const enrolled1 = enrolledList.includes('Full-Stack Web Engineering'); %>
+          <button type="button" class="btn enroll-btn <%= enrolled1 ? 'btn-enrolled' : '' %>" data-course="Full-Stack Web Engineering" data-price="$149" data-category="Web" <%= enrolled1 ? 'disabled' : '' %>><%= enrolled1 ? 'Enrolled ✓' : 'Enroll Now' %></button>
         </div>
       </article>
       <article class="card course-item" data-cat="Backend">
@@ -102,7 +127,8 @@
         <p>Master REST APIs, microservices, Hibernate/JPA, and cloud-ready deployment pipelines.</p>
         <div class="card-foot">
           <div><span class="price">$179</span><span class="muted-sm"> &bull; Priya Nair</span></div>
-          <button type="button" class="btn enroll-btn" data-course="Enterprise Java & Spring Boot" data-price="$179">Enroll Now</button>
+          <% const enrolled2 = enrolledList.includes('Enterprise Java & Spring Boot'); %>
+          <button type="button" class="btn enroll-btn <%= enrolled2 ? 'btn-enrolled' : '' %>" data-course="Enterprise Java & Spring Boot" data-price="$179" data-category="Backend" <%= enrolled2 ? 'disabled' : '' %>><%= enrolled2 ? 'Enrolled ✓' : 'Enroll Now' %></button>
         </div>
       </article>
       <article class="card course-item" data-cat="Core CS">
@@ -111,7 +137,8 @@
         <p>Solve real interview problems across trees, dynamic programming, graphs, and distributed systems.</p>
         <div class="card-foot">
           <div><span class="price">$129</span><span class="muted-sm"> &bull; Rohan Kulkarni</span></div>
-          <button type="button" class="btn enroll-btn" data-course="Algorithms & System Design" data-price="$129">Enroll Now</button>
+          <% const enrolled3 = enrolledList.includes('Algorithms & System Design'); %>
+          <button type="button" class="btn enroll-btn <%= enrolled3 ? 'btn-enrolled' : '' %>" data-course="Algorithms & System Design" data-price="$129" data-category="Core CS" <%= enrolled3 ? 'disabled' : '' %>><%= enrolled3 ? 'Enrolled ✓' : 'Enroll Now' %></button>
         </div>
       </article>
       <article class="card course-item" data-cat="Cloud">
@@ -120,7 +147,8 @@
         <p>Deploy containerized applications with Docker, CI/CD automation, and core AWS infrastructure.</p>
         <div class="card-foot">
           <div><span class="price">$139</span><span class="muted-sm"> &bull; Sneha Verma</span></div>
-          <button type="button" class="btn enroll-btn" data-course="AWS Cloud & DevOps Workflows" data-price="$139">Enroll Now</button>
+          <% const enrolled4 = enrolledList.includes('AWS Cloud & DevOps Workflows'); %>
+          <button type="button" class="btn enroll-btn <%= enrolled4 ? 'btn-enrolled' : '' %>" data-course="AWS Cloud & DevOps Workflows" data-price="$139" data-category="Cloud" <%= enrolled4 ? 'disabled' : '' %>><%= enrolled4 ? 'Enrolled ✓' : 'Enroll Now' %></button>
         </div>
       </article>
     </div>
@@ -134,6 +162,7 @@
         <strong id="modalCourseName"></strong>
         <span class="price" id="modalCoursePrice"></span>
       </div>
+      <div id="modalFeedback" class="modal-feedback" style="display: none;"></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-outline" id="cancelEnroll">Cancel</button>
         <button type="button" class="btn" id="confirmEnroll">Confirm Enrollment</button>
@@ -170,34 +199,118 @@
     const modal = document.getElementById('enrollModal');
     const modalCourseName = document.getElementById('modalCourseName');
     const modalCoursePrice = document.getElementById('modalCoursePrice');
+    const modalFeedback = document.getElementById('modalFeedback');
+    const enrollFeedback = document.getElementById('enrollFeedback');
     const cancelEnroll = document.getElementById('cancelEnroll');
     const confirmEnroll = document.getElementById('confirmEnroll');
     let activeButton = null;
+    let isSubmitting = false;
+
+    function showPageFeedback(message, type) {
+      enrollFeedback.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+      enrollFeedback.textContent = message;
+      enrollFeedback.style.display = 'flex';
+    }
+
+    function showModalError(message, includeLoginLink) {
+      modalFeedback.textContent = message + (includeLoginLink ? ' ' : '');
+      if (includeLoginLink) {
+        const loginLink = document.createElement('a');
+        loginLink.href = '/login';
+        loginLink.textContent = 'Log in';
+        loginLink.style.color = 'var(--accent)';
+        loginLink.style.fontWeight = '600';
+        loginLink.style.textDecoration = 'underline';
+        modalFeedback.appendChild(loginLink);
+      }
+      modalFeedback.style.display = 'block';
+    }
+
+    function closeModal() {
+      if (isSubmitting) return;
+      modal.classList.remove('open');
+      modalFeedback.style.display = 'none';
+      modalFeedback.textContent = '';
+    }
 
     document.querySelectorAll('.enroll-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        if (btn.classList.contains('btn-enrolled')) return;
+        if (btn.classList.contains('btn-enrolled') || btn.disabled) return;
         activeButton = btn;
         modalCourseName.textContent = btn.dataset.course;
         modalCoursePrice.textContent = btn.dataset.price;
+        modalFeedback.style.display = 'none';
+        modalFeedback.textContent = '';
+        confirmEnroll.disabled = false;
+        confirmEnroll.textContent = 'Confirm Enrollment';
         modal.classList.add('open');
       });
     });
 
-    cancelEnroll.addEventListener('click', () => {
-      modal.classList.remove('open');
-    });
+    cancelEnroll.addEventListener('click', closeModal);
 
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
+      if (e.target === modal) closeModal();
     });
 
-    confirmEnroll.addEventListener('click', () => {
-      if (activeButton) {
-        activeButton.textContent = 'Enrolled ✓';
-        activeButton.classList.add('btn-enrolled');
+    confirmEnroll.addEventListener('click', async () => {
+      if (!activeButton || isSubmitting) return;
+
+      isSubmitting = true;
+      confirmEnroll.disabled = true;
+      cancelEnroll.disabled = true;
+      confirmEnroll.textContent = 'Enrolling...';
+      modalFeedback.style.display = 'none';
+      modalFeedback.textContent = '';
+
+      try {
+        const response = await fetch('/enroll', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            courseName: activeButton.dataset.course,
+            coursePrice: activeButton.dataset.price,
+            courseCategory: activeButton.dataset.category
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+          activeButton.textContent = 'Enrolled ✓';
+          activeButton.classList.add('btn-enrolled');
+          activeButton.disabled = true;
+          isSubmitting = false;
+          closeModal();
+          showPageFeedback(data.message || 'Enrolled successfully!', 'success');
+          return;
+        }
+
+        if (response.status === 401 || data.requiresAuth) {
+          showModalError(data.message || 'Please log in to enroll in this course.', true);
+          return;
+        }
+
+        if (response.status === 409 && data.alreadyEnrolled) {
+          activeButton.textContent = 'Enrolled ✓';
+          activeButton.classList.add('btn-enrolled');
+          activeButton.disabled = true;
+          isSubmitting = false;
+          closeModal();
+          showPageFeedback(data.message || 'You are already enrolled in this course.', 'error');
+          return;
+        }
+
+        showModalError(data.message || 'Enrollment failed. Please try again.', false);
+      } catch (err) {
+        showModalError('Network error while enrolling. Please try again.', false);
+      } finally {
+        isSubmitting = false;
+        confirmEnroll.disabled = false;
+        cancelEnroll.disabled = false;
+        confirmEnroll.textContent = 'Confirm Enrollment';
       }
-      modal.classList.remove('open');
     });
   </script>
 </body>

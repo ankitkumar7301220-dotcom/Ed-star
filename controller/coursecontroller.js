@@ -1,43 +1,128 @@
-const fs = require('fs');
 const jwt = require('jsonwebtoken');
+const User = require('../models/userschema');
+const Registration = require('../models/registerationschema');
+const Course = require('../models/courseschema');
 
-const JWT_SECRET = 'yemerajwtsecrethai';
+const JWT_SECRET = process.env.JWT_SECRET || 'yemerajwtsecrethai';
+const COOKIE_NAME = 'jwt-token';
 
-function getCourses(req, res) {
-    res.render('courses.ejs');
+/**
+ * Read and verify the JWT cookie, identify the user by email from the token,
+ * and fetch the actual User document from MongoDB.
+ */
+async function getUserFromJwtCookie(req) {
+    const token = req.cookies && req.cookies[COOKIE_NAME];
+    if (!token) {
+        return null;
+    }
+
+    try {
+        const decoded = jwt.verify(token, JWT_SECRET);
+        const tokenEmail = decoded.useremail || decoded.email;
+        let user = null;
+
+        if (tokenEmail) {
+            user = await User.findOne({ email: String(tokenEmail).trim().toLowerCase() })
+                .select('-password')
+                .lean();
+        } else if (decoded.userId) {
+            user = await User.findById(decoded.userId).select('-password').lean();
+        }
+
+        return user || null;
+    } catch (err) {
+        return null;
+    }
 }
 
-function enrollCourse(req, res) {
-    const token = req.cookies['jwt-token'];
-    if (!token) {
-        return res.status(401).json({ message: 'Please log in first' });
-    }
-
-    let decoded;
+async function getCourses(req, res) {
     try {
-        decoded = jwt.verify(token, JWT_SECRET);
+        const user = await getUserFromJwtCookie(req);
+        let enrolledCourses = [];
+
+        if (user) {
+            const registrations = await Registration.find({ user: user._id })
+                .select('courseName -_id')
+                .lean();
+            enrolledCourses = registrations.map((reg) => reg.courseName);
+        }
+
+        res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        return res.render('courses.ejs', { user, enrolledCourses });
     } catch (err) {
-        return res.status(401).json({ message: 'Invalid or expired session' });
+        console.error('Error loading courses:', err.message);
+        return res.status(500).render('courses.ejs', { user: null, enrolledCourses: [] });
     }
+}
 
-    const { courseName } = req.body;
-    const allusers = JSON.parse(fs.readFileSync('users.json', 'utf-8'));
-    const user = allusers.find(u => u.email === decoded.useremail);
+async function enrollCourse(req, res) {
+    try {
+        const user = await getUserFromJwtCookie(req);
+        if (!user) {
+            return res.status(401).json({
+                message: 'Please log in to enroll in a course.',
+                requiresAuth: true
+            });
+        }
 
-    if (!user) {
-        return res.status(404).json({ message: 'User not found' });
+        const courseName = req.body && req.body.courseName ? String(req.body.courseName).trim() : '';
+        const coursePrice = req.body && req.body.coursePrice ? String(req.body.coursePrice).trim() : '';
+        const courseCategory = req.body && req.body.courseCategory ? String(req.body.courseCategory).trim() : '';
+
+        if (!courseName) {
+            return res.status(400).json({ message: 'Course name is required.' });
+        }
+
+        const existingRegistration = await Registration.findOne({
+            user: user._id,
+            courseName
+        }).lean();
+
+        if (existingRegistration) {
+            return res.status(409).json({
+                message: 'You are already enrolled in this course.',
+                alreadyEnrolled: true
+            });
+        }
+
+        const courseDoc = await Course.findOne({ name: courseName }).select('_id').lean();
+
+        const registration = new Registration({
+            user: user._id,
+            userName: user.name,
+            userEmail: user.email,
+            course: courseDoc ? courseDoc._id : undefined,
+            courseName,
+            coursePrice,
+            courseCategory,
+            enrollmentDate: new Date(),
+            status: 'Enrolled'
+        });
+
+        await registration.save();
+
+        return res.status(201).json({
+            message: `Successfully enrolled in ${courseName}.`,
+            registration: {
+                user: registration.user,
+                courseName: registration.courseName,
+                enrollmentDate: registration.enrollmentDate,
+                status: registration.status
+            }
+        });
+    } catch (err) {
+        if (err && err.code === 11000) {
+            return res.status(409).json({
+                message: 'You are already enrolled in this course.',
+                alreadyEnrolled: true
+            });
+        }
+
+        console.error('Enrollment error:', err.message);
+        return res.status(500).json({
+            message: 'Failed to complete enrollment. Please try again.'
+        });
     }
-
-    if (!user.courses) {
-        user.courses = [];
-    }
-
-    if (!user.courses.includes(courseName)) {
-        user.courses.push(courseName);
-        fs.writeFileSync('users.json', JSON.stringify(allusers, null, 2), 'utf-8');
-    }
-
-    res.json({ message: 'Enrolled successfully', courses: user.courses });
 }
 
 module.exports = { getCourses, enrollCourse };
